@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "switch-region.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "switch-region.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: http
+      name: http
+      protocol: TCP
+  selector:
+    {{- include "switch-region.legacySelectorLabels" . | nindent 4 }}

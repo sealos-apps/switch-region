@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "switch-region.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "switch-region.labels" . | nindent 4 }}
+data:
+  runtime-config.js: |
+    window.__SWITCH_REGION_CONFIG__ = {
+      defaultRegion: {{ .Values.switchRegion.defaultRegion | quote }},
+      urlScheme: {{ ternary "http" "https" .Values.disableHttps | quote }},
+      urlPort: {{ ternary (toString .Values.httpPort) (toString .Values.cloudPort) .Values.disableHttps | quote }},
+      regionMap: {{ .Values.switchRegion.regionMap | toJson }}
+    }

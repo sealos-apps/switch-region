@@ -1,0 +1,3 @@
+dist/
+registry_*/
+deploy/registry_*/

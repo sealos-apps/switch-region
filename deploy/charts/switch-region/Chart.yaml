@@ -1,0 +1,6 @@
+apiVersion: v2
+name: switch-region
+description: Switch Region redirect service for Sealos Cloud
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,71 @@
+cloudDomain: 127.0.0.1.nip.io
+cloudPort: ""
+httpPort: ""
+disableHttps: false
+certSecretName: wildcard-cert
+
+replicaCount: 1
+revisionHistoryLimit: 1
+
+nameOverride: ""
+fullnameOverride: desktop-switch-region
+
+image:
+  repository: ghcr.io/sealos-apps/switch-region/switch-region
+  tag: latest
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+podAnnotations: {}
+podLabels: {}
+podSecurityContext: {}
+securityContext: {}
+
+deploymentStrategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ""
+  hostPrefix: cloud
+  path: /
+  pathType: Prefix
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: 32m
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/backend-protocol: HTTP
+    nginx.ingress.kubernetes.io/client-body-buffer-size: 64k
+    nginx.ingress.kubernetes.io/proxy-buffer-size: 64k
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/server-snippet: |
+      client_header_buffer_size 64k;
+      large_client_header_buffers 4 128k;
+  tls:
+    enabled: true
+
+switchRegion:
+  defaultRegion: hzh.sealos.run
+  regionMap:
+    xxx: xxx
+
+resources:
+  requests:
+    cpu: 20m
+    memory: 25Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
