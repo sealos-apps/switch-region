@@ -26,7 +26,21 @@ Key chart values:
 - `switchRegion.regionMap`: allowed `regionId` to domain mapping.
 - `ingress.host`: explicit switch-region host. If empty, the chart uses `ingress.hostPrefix.cloudDomain`.
 - `image.repository` and `image.tag`: runtime image to deploy.
+- `disableHttps`, `httpPort`, and `cloudPort`: Sealos external URL settings used by the runtime redirect config.
 
 ## Sealos Image
 
 The Sealos image is built from `deploy/Kubefile`. It packages the chart, install entrypoint, and cached runtime images for each target architecture.
+
+Build a local Sealos image after the runtime image is available to `sealos registry save`:
+
+```bash
+make sealos-build
+```
+
+GitHub Actions publishes:
+
+- `ghcr.io/sealos-apps/switch-region/switch-region`
+- `ghcr.io/sealos-apps/switch-region/switch-region-cluster`
+
+After the first GHCR publish, set both packages to public visibility before using them in public Sealos installs.
