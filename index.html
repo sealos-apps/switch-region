@@ -7,13 +7,15 @@
 </head>
 
 <body>
+  <script src="/runtime-config.js"></script>
   <script>
     (function () {
-      const DEFAULT_REGION = 'hzh.sealos.run'
+      const config = window.__SWITCH_REGION_CONFIG__ || {}
+      const DEFAULT_REGION = config.defaultRegion || 'hzh.sealos.run'
+      const URL_SCHEME = config.urlScheme || 'https'
+      const URL_PORT = config.urlPort || ''
 
-      const REGION_MAP = {
-        xxx: 'xxx'
-      }
+      const REGION_MAP = config.regionMap || {}
 
       function getUrlParam (name) {
         const url = new URL(window.location.href)
@@ -30,11 +32,12 @@
 
       function validateRegion (regionId, regionDomain) {
         if (!regionId || !regionDomain) return false
-        return REGION_MAP[regionId] === regionDomain
+        return Object.prototype.hasOwnProperty.call(REGION_MAP, regionId) && REGION_MAP[regionId] === regionDomain
       }
 
       function buildTargetUrl (targetRegion, pathname, url) {
-        let targetUrl = `https://${targetRegion}${pathname}`
+        const port = URL_PORT ? `:${URL_PORT}` : ''
+        let targetUrl = `${URL_SCHEME}://${targetRegion}${port}${pathname}`
 
         const params = url.search
         if (params) {

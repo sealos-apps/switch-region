@@ -1,0 +1,36 @@
+{{- if .Values.ingress.enabled -}}
+{{- $host := include "switch-region.ingressHost" . -}}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "switch-region.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "switch-region.labels" . | nindent 4 }}
+  annotations:
+    kubernetes.io/ingress.class: {{ .Values.ingress.className | quote }}
+    {{- with .Values.ingress.annotations }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  {{- if .Values.ingress.className }}
+  ingressClassName: {{ .Values.ingress.className | quote }}
+  {{- end }}
+  rules:
+    - host: {{ $host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.ingress.path | quote }}
+            pathType: {{ .Values.ingress.pathType | quote }}
+            backend:
+              service:
+                name: {{ include "switch-region.fullname" . }}
+                port:
+                  number: {{ .Values.service.port }}
+  {{- if and .Values.ingress.tls.enabled (not .Values.disableHttps) }}
+  tls:
+    - hosts:
+        - {{ $host | quote }}
+      secretName: {{ .Values.certSecretName | quote }}
+  {{- end }}
+{{- end }}

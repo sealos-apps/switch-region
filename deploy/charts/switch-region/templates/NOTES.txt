@@ -1,0 +1,8 @@
+Switch Region has been installed.
+
+Ingress host:
+{{- if .Values.ingress.enabled }}
+  {{ include "switch-region.ingressHost" . }}
+{{- else }}
+  disabled
+{{- end }}

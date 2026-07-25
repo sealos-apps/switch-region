@@ -1,0 +1,4 @@
+switchRegion:
+  defaultRegion: hzh.sealos.run
+  regionMap:
+    xxx: xxx
