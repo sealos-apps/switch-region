@@ -11,6 +11,7 @@ make docker-build
 ```
 
 The image serves `index.html` and loads `runtime-config.js` at runtime. The Helm chart replaces `runtime-config.js` with a ConfigMap so region settings can change without rebuilding the runtime image.
+The runtime also exposes `GET /healthz` for Kubernetes probes and returns a small JSON readiness signal with `Cache-Control: no-store`.
 
 ## Helm Chart
 
